@@ -1,0 +1,297 @@
+/* ═══════════════════════════════════════════════════════════════
+   MODULE 04 — APP SHELL CSS
+   Contains: #app override, top-bar, sidebar, main content area,
+             panels, cards, stat cards, profile form, grid helpers,
+             alerts, progress bars, app footer, loading placeholder
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── App Screen Override ─────────────────────────────────────── */
+#app { display: none !important }
+#app.active { display: flex !important; flex-direction: column }
+
+/* ── Top Bar ─────────────────────────────────────────────────── */
+.top-bar {
+  background: rgba(4,15,36,0.97);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky; top: 0; z-index: 200;
+  flex-shrink: 0;
+}
+.top-bar::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal) 30%, var(--blue) 70%, transparent);
+  opacity: 0.35;
+}
+.tb-brand { display: flex; align-items: center; gap: 12px }
+.tb-logo  { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; flex-shrink: 0 }
+.tb-name {
+  font-family: var(--display);
+  font-size: 17px; font-weight: 800; letter-spacing: -0.5px;
+  background: linear-gradient(135deg, var(--teal), var(--blue2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  line-height: 1;
+}
+.tb-sub  { font-size: 9.5px; color: var(--text2); letter-spacing: 0.5px }
+.tb-right { display: flex; align-items: center; gap: 12px }
+
+/* User pill */
+.user-pill {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  padding: 5px 14px 5px 5px;
+  transition: all 0.22s; cursor: default;
+}
+.user-pill:hover { border-color: rgba(0,200,180,0.3); box-shadow: 0 0 0 2px rgba(0,200,180,0.1) }
+.user-av {
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 12px; color: #fff; flex-shrink: 0;
+}
+.user-nm { font-size: 12.5px; font-weight: 700 }
+.user-em { font-size: 10px; color: var(--text2) }
+
+.btn-logout {
+  padding: 7px 14px;
+  background: transparent;
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text2);
+  cursor: pointer; font-size: 12px; font-family: var(--font); font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-logout:hover { border-color: var(--danger); color: var(--danger); background: rgba(255,79,91,0.07) }
+
+/* ── App Body Layout ─────────────────────────────────────────── */
+.app-body { display: flex; flex: 1; overflow: hidden }
+
+/* ── Sidebar ─────────────────────────────────────────────────── */
+.sidebar {
+  width: 230px;
+  background: rgba(4,15,36,0.98);
+  border-right: 1px solid rgba(0,200,180,0.07);
+  padding: 16px 10px;
+  display: flex; flex-direction: column; gap: 2px;
+  overflow-y: auto; flex-shrink: 0;
+}
+.sb-sec {
+  font-size: 9px; font-weight: 700;
+  color: rgba(94,127,168,0.45);
+  text-transform: uppercase; letter-spacing: 1.8px;
+  padding: 12px 10px 5px; margin-top: 4px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px; font-weight: 600;
+  color: var(--text2);
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  position: relative; overflow: hidden;
+}
+.nav-item::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--teal), var(--blue));
+  border-radius: 0 3px 3px 0;
+  transform: scaleY(0); transition: transform 0.2s;
+}
+.nav-item:hover { background: rgba(0,200,180,0.06); color: var(--text); border-color: rgba(0,200,180,0.12) }
+.nav-item.on { background: rgba(0,200,180,0.1); color: var(--teal); border-color: rgba(0,200,180,0.22) }
+.nav-item.on::before { transform: scaleY(1) }
+.nav-ico { font-size: 15px; width: 20px; text-align: center }
+.nav-badge {
+  margin-left: auto;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  color: #fff; font-size: 9px; font-weight: 800;
+  padding: 2px 7px; border-radius: 20px;
+}
+
+/* ── Main Content ────────────────────────────────────────────── */
+.main { flex: 1; overflow-y: auto; padding: 28px 30px; background: var(--navy) }
+
+/* ── Panels ──────────────────────────────────────────────────── */
+.panel { display: none; animation: panelIn 0.3s ease }
+.panel.on { display: block }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(8px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+.ph { margin-bottom: 22px }
+.ph h2 {
+  font-family: var(--display);
+  font-size: 22px; font-weight: 800; letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 10px;
+}
+.ph p { color: var(--text2); margin-top: 4px; font-size: 13px }
+
+/* ── Cards ───────────────────────────────────────────────────── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 14px;
+  transition: all 0.22s;
+  position: relative; overflow: hidden;
+}
+.card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,200,180,0.3), transparent);
+  opacity: 0; transition: opacity 0.22s;
+}
+.card:hover { border-color: rgba(0,200,180,0.25); transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0,200,180,0.1), 0 8px 28px rgba(0,0,0,0.38) }
+.card:hover::after { opacity: 1 }
+.card-t {
+  font-size: 11px; font-weight: 800;
+  color: var(--text2); text-transform: uppercase; letter-spacing: 1px;
+  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+}
+.card-t::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--border2), transparent) }
+
+/* ── Stat Cards ──────────────────────────────────────────────── */
+.sc {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 18px;
+  transition: all 0.22s;
+  position: relative; overflow: hidden; cursor: default;
+}
+.sc::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--sc-line, var(--teal));
+  opacity: 0; transition: opacity 0.22s;
+}
+.sc:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 0 1px var(--sc-color, var(--teal)), 0 10px 36px rgba(0,0,0,0.4), 0 0 26px var(--sc-glow, var(--glow-t));
+}
+.sc:hover::before { opacity: 1 }
+
+/* Stat card colour variants */
+.sg { --sc-color:var(--success); --sc-glow:var(--glow-g); --sc-line:var(--success) }
+.st { --sc-color:var(--teal);    --sc-glow:var(--glow-t); --sc-line:var(--teal) }
+.sb { --sc-color:var(--blue2);   --sc-glow:var(--glow-b); --sc-line:var(--blue2) }
+.so { --sc-color:var(--saffron); --sc-glow:var(--glow-o); --sc-line:var(--saffron) }
+.sd { --sc-color:var(--warning); --sc-glow:rgba(255,186,46,0.3); --sc-line:var(--warning) }
+.sr { --sc-color:var(--danger);  --sc-glow:rgba(255,79,91,0.3);  --sc-line:var(--danger) }
+
+.sl { font-size: 10.5px; font-weight: 700; color: var(--text2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px }
+.sv { font-family: var(--mono); font-size: 22px; font-weight: 700; margin-bottom: 4px }
+.ss { font-size: 10.5px; color: var(--text2) }
+
+/* ── Progress Bars ───────────────────────────────────────────── */
+.pbar  { height: 5px; background: rgba(255,255,255,0.05); border-radius: 3px; overflow: hidden; margin-top: 8px }
+.pfill { height: 100%; border-radius: 3px; transition: width 1.1s cubic-bezier(0.4,0,0.2,1) }
+
+/* ── Grid Helpers ────────────────────────────────────────────── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr;      gap: 14px }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr;  gap: 14px }
+.g4 { display: grid; grid-template-columns: repeat(4,1fr);gap: 14px }
+
+/* ── Alert Banners ───────────────────────────────────────────── */
+.alert {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 12.5px; font-weight: 600;
+  margin-bottom: 14px;
+  display: flex; align-items: flex-start; gap: 7px;
+  line-height: 1.5;
+}
+.a-w { background: rgba(255,186,46,0.07); border: 1px solid rgba(255,186,46,0.22); color: var(--warning) }
+.a-d { background: rgba(255,79,91,0.07);  border: 1px solid rgba(255,79,91,0.22);  color: var(--danger)  }
+.a-s { background: rgba(13,217,138,0.07); border: 1px solid rgba(13,217,138,0.22); color: var(--success) }
+.a-i { background: rgba(59,123,245,0.07); border: 1px solid rgba(59,123,245,0.22); color: var(--blue2)   }
+.a-p { background: rgba(0,200,180,0.07);  border: 1px solid rgba(0,200,180,0.22);  color: var(--teal)    }
+
+/* ── Profile Form ────────────────────────────────────────────── */
+.pg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.ig label {
+  display: block; font-size: 10px; font-weight: 700; color: var(--text2);
+  text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 5px;
+}
+.ig input, .ig select {
+  width: 100%;
+  padding: 9px 12px;
+  background: rgba(2,9,26,0.75);
+  border: 1px solid var(--border2);
+  border-radius: 8px;
+  color: var(--text); font-size: 13px; font-family: var(--font);
+  outline: none; transition: all 0.22s;
+}
+.ig input:focus, .ig select:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(0,200,180,0.1) }
+.ig select option { background: var(--navy3) }
+
+.btn-save {
+  padding: 11px 28px;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  border: none; border-radius: 9px; color: #fff;
+  font-size: 13.5px; font-weight: 800; cursor: pointer; font-family: var(--font);
+  transition: all 0.22s; margin-top: 12px;
+}
+.btn-save:hover { transform: translateY(-2px); box-shadow: 0 7px 24px rgba(0,200,180,0.4) }
+
+/* ── Income Rows ─────────────────────────────────────────────── */
+.inc-row {
+  display: flex; justify-content: space-between;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.035);
+  font-size: 12.5px; font-family: var(--mono);
+}
+.inc-row:last-child { border-bottom: none }
+.inc-row span:first-child { color: var(--text2) }
+
+/* ── Activity Items ──────────────────────────────────────────── */
+.act-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-bottom: 1px solid var(--border2) }
+.act-num {
+  width: 26px; height: 26px; border-radius: 7px; flex-shrink: 0;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10.5px; font-weight: 800; color: #fff;
+}
+.act-t { font-size: 13px; font-weight: 700; margin-bottom: 2px }
+.act-d { font-size: 11.5px; color: var(--text2); line-height: 1.5 }
+
+/* ── Tooltip ─────────────────────────────────────────────────── */
+[data-tip] { position: relative }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute;
+  bottom: calc(100% + 7px); left: 50%; transform: translateX(-50%);
+  background: var(--card3);
+  border: 1px solid var(--border2);
+  color: var(--text); font-size: 10.5px;
+  padding: 5px 10px; border-radius: 7px;
+  white-space: nowrap;
+  opacity: 0; pointer-events: none; transition: opacity 0.18s; z-index: 100;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.38); font-family: var(--font); font-weight: 500;
+}
+[data-tip]:hover::after { opacity: 1 }
+
+/* ── App Footer ──────────────────────────────────────────────── */
+.app-footer {
+  text-align: center; padding: 12px 20px;
+  border-top: 1px solid var(--border2);
+  font-size: 11px; color: rgba(94,127,168,0.4);
+  background: var(--navy2); flex-shrink: 0;
+}
+.app-footer a { color: var(--teal); text-decoration: none; font-weight: 600 }
+.app-footer a:hover { color: var(--teal2) }
+
+/* ── Loading Placeholder ─────────────────────────────────────── */
+.lph { text-align: center; padding: 36px; color: var(--text2); font-size: 13px }
+.lph span { display: block; font-size: 22px; margin-bottom: 7px; animation: pulseDot 1.8s ease-in-out infinite }

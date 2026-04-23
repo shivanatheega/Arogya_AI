@@ -1,0 +1,444 @@
+/* ═══════════════════════════════════════════════════════════════
+   MODULE 02 — SCREEN MANAGEMENT + LANDING PAGE CSS
+   Contains: .screen, #landing, #auth, #app, nav, hero, stats,
+             features grid, footer, animations
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Screen Management ──────────────────────────────────────── */
+.screen { display: none; min-height: 100vh }
+.screen.active { display: flex }
+
+#landing { flex-direction: column; position: relative; overflow: hidden }
+
+#auth {
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 30%, rgba(0,200,180,0.1) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 70%, rgba(59,123,245,0.1) 0%, transparent 70%),
+    var(--navy);
+  position: relative;
+}
+#auth::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0,200,180,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,180,0.025) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+#app { flex-direction: column }
+
+/* ── Landing Ambient Background ─────────────────────────────── */
+#landing::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 1px 1px, rgba(0,200,180,0.055) 1px, transparent 0);
+  background-size: 36px 36px;
+  z-index: 0;
+}
+#landing::after {
+  content: '';
+  position: absolute;
+  top: -200px; left: -200px;
+  width: 600px; height: 600px;
+  background: radial-gradient(ellipse, rgba(0,200,180,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+  animation: driftBg 14s ease-in-out infinite alternate;
+}
+@keyframes driftBg {
+  from { transform: translate(0,0) scale(1) }
+  to   { transform: translate(120px,80px) scale(1.15) }
+}
+
+/* ── Landing Nav ─────────────────────────────────────────────── */
+.l-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  position: relative;
+  z-index: 10;
+  flex-shrink: 0;
+  background: rgba(4,15,36,0.8);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.l-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.l-brand-icon {
+  width: 40px; height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.l-brand-name {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--teal), var(--blue2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.l-brand-tagline {
+  font-size: 9px;
+  color: var(--text2);
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+.l-links { display: flex; align-items: center; gap: 6px }
+.l-link {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+  letter-spacing: 0.2px;
+}
+.l-link:hover {
+  border-color: rgba(0,200,180,0.35);
+  color: var(--teal);
+  background: rgba(0,200,180,0.07);
+}
+.l-cta {
+  padding: 9px 22px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.22s;
+  box-shadow: 0 4px 18px rgba(0,200,180,0.35);
+  letter-spacing: 0.3px;
+}
+.l-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,200,180,0.5) }
+
+/* ── Landing Hero ────────────────────────────────────────────── */
+.l-hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 40px 30px;
+  position: relative;
+  z-index: 2;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0,200,180,0.08);
+  border: 1px solid rgba(0,200,180,0.22);
+  border-radius: 50px;
+  padding: 6px 18px;
+  margin-bottom: 28px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  animation: heroFadeUp 0.7s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--teal);
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+@keyframes pulseDot {
+  0%, 100% { opacity: 0.4; transform: scale(0.8) }
+  50%       { opacity: 1; transform: scale(1.2) }
+}
+.hero-logo {
+  margin-bottom: 30px;
+  animation: floatLogo 5s ease-in-out infinite;
+}
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0px) }
+  50%       { transform: translateY(-10px) }
+}
+.l-hero h1 {
+  font-family: var(--display);
+  font-size: clamp(36px, 5.5vw, 70px);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  max-width: 800px;
+  margin: 0 auto 18px;
+  animation: heroFadeUp 0.7s ease 0.1s both;
+  color: var(--text);
+}
+.l-hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--teal), var(--blue2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.l-hero p {
+  font-size: 16px;
+  color: var(--text2);
+  max-width: 520px;
+  margin: 0 auto 36px;
+  line-height: 1.65;
+  font-weight: 400;
+  animation: heroFadeUp 0.7s ease 0.18s both;
+}
+.hero-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: heroFadeUp 0.7s ease 0.25s both;
+}
+.btn-primary {
+  padding: 14px 34px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, var(--teal), var(--blue));
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.25s;
+  box-shadow: 0 6px 24px rgba(0,200,180,0.4);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.12) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+.btn-primary:hover::before { transform: translateX(100%) }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 36px rgba(0,200,180,0.55) }
+
+.btn-outline {
+  padding: 14px 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: var(--font);
+  transition: all 0.22s;
+}
+.btn-outline:hover {
+  border-color: rgba(0,200,180,0.45);
+  color: var(--teal);
+  background: rgba(0,200,180,0.06);
+  transform: translateY(-2px);
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(22px) }
+  to   { opacity: 1; transform: translateY(0) }
+}
+
+/* ── Landing Stats Bar ───────────────────────────────────────── */
+.l-stats {
+  display: flex;
+  margin: 10px 60px 50px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(11,29,58,0.85);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+  backdrop-filter: blur(20px);
+  position: relative;
+  z-index: 2;
+}
+.l-stats::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--teal), var(--blue), transparent);
+}
+.l-stat {
+  flex: 1;
+  padding: 26px 16px;
+  text-align: center;
+  border-right: 1px solid var(--border2);
+  transition: all 0.22s;
+  cursor: default;
+}
+.l-stat:last-child { border-right: none }
+.l-stat:hover { background: rgba(0,200,180,0.04) }
+.stat-n {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 5px;
+  background: linear-gradient(135deg, var(--teal), var(--blue2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-l { font-size: 11px; color: var(--text2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px }
+
+/* ── Landing Features Grid ───────────────────────────────────── */
+.l-feat { padding: 50px 60px; position: relative; z-index: 2 }
+.feat-header { text-align: center; margin-bottom: 44px }
+.feat-header h2 {
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin-bottom: 10px;
+}
+.feat-header h2 span { color: var(--teal) }
+.feat-header p { color: var(--text2); font-size: 14px; max-width: 500px; margin: 0 auto }
+
+.feat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.feat-card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 24px 20px;
+  transition: all 0.3s;
+  cursor: default;
+  position: relative;
+  overflow: hidden;
+}
+.feat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--fc-line, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.feat-card:hover {
+  border-color: var(--fc-border, rgba(0,200,180,0.4));
+  transform: translateY(-5px);
+  box-shadow: 0 0 0 1px var(--fc-glow, rgba(0,200,180,0.15)), 0 14px 38px rgba(0,0,0,0.45);
+  background: var(--card2);
+}
+.feat-card:hover::before { opacity: 1 }
+
+/* Feature card colour variants */
+.fc-t { --fc-line:#00C8B4; --fc-border:rgba(0,200,180,0.4);  --fc-glow:rgba(0,200,180,0.12) }
+.fc-b { --fc-line:#3B7BF5; --fc-border:rgba(59,123,245,0.4); --fc-glow:rgba(59,123,245,0.12) }
+.fc-o { --fc-line:#FF7A30; --fc-border:rgba(255,122,48,0.4); --fc-glow:rgba(255,122,48,0.12) }
+.fc-g { --fc-line:#0DD98A; --fc-border:rgba(13,217,138,0.4); --fc-glow:rgba(13,217,138,0.12) }
+.fc-p { --fc-line:#A08AFF; --fc-border:rgba(160,138,255,0.4);--fc-glow:rgba(160,138,255,0.12) }
+.fc-y { --fc-line:#FFBA2E; --fc-border:rgba(255,186,46,0.4); --fc-glow:rgba(255,186,46,0.12) }
+
+.fc-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  background: rgba(0,200,180,0.08);
+  border: 1px solid rgba(0,200,180,0.14);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.fc-b .fc-icon { background: rgba(59,123,245,0.08);  border-color: rgba(59,123,245,0.14) }
+.fc-o .fc-icon { background: rgba(255,122,48,0.08);  border-color: rgba(255,122,48,0.14) }
+.fc-g .fc-icon { background: rgba(13,217,138,0.08);  border-color: rgba(13,217,138,0.14) }
+.fc-p .fc-icon { background: rgba(160,138,255,0.08); border-color: rgba(160,138,255,0.14) }
+.fc-y .fc-icon { background: rgba(255,186,46,0.08);  border-color: rgba(255,186,46,0.14) }
+
+.fc-title { font-size: 14px; font-weight: 700; margin-bottom: 7px; color: var(--text) }
+.fc-desc  { font-size: 12.5px; color: var(--text2); line-height: 1.6 }
+
+/* ── Landing Footer ──────────────────────────────────────────── */
+.l-footer {
+  padding: 28px 60px;
+  border-top: 1px solid var(--border2);
+  background: rgba(2,9,26,0.7);
+  backdrop-filter: blur(10px);
+  position: relative; z-index: 2;
+  flex-shrink: 0;
+}
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.footer-logo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px }
+.footer-brand-name {
+  font-family: var(--display);
+  font-size: 16px; font-weight: 800;
+  background: linear-gradient(135deg, var(--teal), var(--blue2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.footer-india-stripe { display: flex; height: 2px; border-radius: 2px; overflow: hidden; width: 40px; margin: 4px 0 }
+.footer-india-stripe span:nth-child(1) { background: var(--saffron); flex: 1 }
+.footer-india-stripe span:nth-child(2) { background: #fff; flex: 1 }
+.footer-india-stripe span:nth-child(3) { background: var(--success); flex: 1 }
+.footer-slogan { font-size: 12px; color: var(--text2); font-style: italic; margin-top: 6px }
+.footer-slogan b { color: var(--teal); font-style: normal }
+.footer-contact { margin-top: 8px; font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 6px }
+.footer-contact a { color: var(--teal); text-decoration: none; font-weight: 600; transition: color 0.2s }
+.footer-contact a:hover { color: var(--teal2) }
+.footer-links-col { display: flex; flex-direction: column; gap: 6px; align-items: flex-end }
+.footer-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; justify-content: flex-end }
+.footer-link {
+  font-size: 12px; color: var(--text2); text-decoration: none; font-weight: 600;
+  padding: 4px 10px; border-radius: 6px; border: 1px solid transparent; transition: all 0.2s; cursor: pointer;
+}
+.footer-link:hover { color: var(--teal); border-color: rgba(0,200,180,0.28); background: rgba(0,200,180,0.06) }
+.footer-bottom {
+  text-align: center; padding-top: 16px; margin-top: 16px;
+  border-top: 1px solid var(--border2);
+  font-size: 10.5px; color: rgba(94,127,168,0.4);
+}
+
+/* ── Medical Logo Animations (SVG) ───────────────────────────── */
+@keyframes ecgPulse {
+  0%   { stroke-dashoffset: 200 }
+  100% { stroke-dashoffset: 0 }
+}
+@keyframes crossGlow {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(0,200,180,0.5)) }
+  50%       { filter: drop-shadow(0 0 12px rgba(0,200,180,0.9)) }
+}
+.logo-ecg   { stroke-dasharray: 200; animation: ecgPulse 2.5s ease-in-out infinite }
+.logo-cross { animation: crossGlow 2.5s ease-in-out infinite }

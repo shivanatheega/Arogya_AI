@@ -1,0 +1,497 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     MODULE 08 — APP SCREEN HTML
+     Contains: top bar, sidebar navigation, and all 9 panels:
+       dashboard, profile, predictions, treatments, diet,
+       emergency, schemes, SDG, privacy.
+     This is the <div id="app"> block.
+     ═══════════════════════════════════════════════════════════════ -->
+
+<div id="app" class="screen">
+
+  <!-- ── TOP BAR ────────────────────────────────────────────── -->
+  <div class="top-bar">
+    <div class="tb-brand">
+      <div class="tb-logo">
+        <svg width="36" height="36" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="tbLg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#00C8B4"/>
+              <stop offset="100%" stop-color="#3B7BF5"/>
+            </linearGradient>
+            <filter id="tbGlow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="rgba(0,200,180,0.06)" stroke="url(#tbLg)" stroke-width="2"/>
+          <rect x="41" y="20" width="18" height="60" rx="6" fill="url(#tbLg)" opacity="0.92"/>
+          <rect x="20" y="41" width="60" height="18" rx="6" fill="url(#tbLg)" opacity="0.92"/>
+          <circle cx="50" cy="50" r="5" fill="white" opacity="0.95"/>
+          <path d="M10 50 L24 50 L31 36 L40 64 L49 42 L56 58 L62 50 L78 50"
+                stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round" filter="url(#tbGlow)"/>
+        </svg>
+      </div>
+      <div class="tb-name-col">
+        <div class="tb-name">ArogyaAI</div>
+        <div class="tb-sub">Health Cost Intelligence · SDG Aligned</div>
+      </div>
+    </div>
+    <div class="tb-right">
+      <div class="user-pill">
+        <div class="user-av" id="user-av">?</div>
+        <div>
+          <div class="user-nm" id="user-nm">User</div>
+          <div class="user-em" id="user-em">email@example.com</div>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">⏻ Logout</button>
+    </div>
+  </div>
+
+  <!-- ── APP BODY ───────────────────────────────────────────── -->
+  <div class="app-body">
+
+    <!-- ── SIDEBAR ──────────────────────────────────────────── -->
+    <div class="sidebar">
+      <div class="sb-sec">Overview</div>
+      <div class="nav-item on" onclick="showPanel('dashboard')">
+        <span class="nav-ico">📊</span> Dashboard <span class="nav-badge">AI</span>
+      </div>
+      <div class="nav-item" onclick="showPanel('profile')">
+        <span class="nav-ico">👤</span> My Profile
+      </div>
+
+      <div class="sb-sec">Analytics</div>
+      <div class="nav-item" onclick="showPanel('predictions')">
+        <span class="nav-ico">📈</span> 5-Year Forecast
+      </div>
+      <div class="nav-item" onclick="showPanel('treatments')">
+        <span class="nav-ico">💊</span> Treatments
+      </div>
+      <div class="nav-item" onclick="showPanel('diet')">
+        <span class="nav-ico">🥗</span> Diet Plan
+      </div>
+      <div class="nav-item" onclick="showPanel('emergency')">
+        <span class="nav-ico">🚨</span> Emergency Plan
+      </div>
+
+      <div class="sb-sec">Government</div>
+      <div class="nav-item" onclick="showPanel('schemes')">
+        <span class="nav-ico">🇮🇳</span> Govt Schemes
+      </div>
+      <div class="nav-item" onclick="showPanel('sdg')">
+        <span class="nav-ico">🌍</span> SDG Impact
+      </div>
+
+      <div class="sb-sec">Account</div>
+      <div class="nav-item" onclick="showPanel('privacy')">
+        <span class="nav-ico">🔐</span> Privacy & Logs
+      </div>
+    </div>
+
+    <!-- ── MAIN CONTENT ──────────────────────────────────────── -->
+    <div class="main">
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 1 — DASHBOARD
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel on" id="panel-dashboard">
+        <div class="ph">
+          <h2>📊 Hello, <span id="greet-name">User</span>!</h2>
+          <p>AI-powered healthcare cost intelligence — SDG 1 · 3 · 10 aligned</p>
+        </div>
+        <div class="alert a-w" id="setup-alert">
+          ⚠️ Complete your profile first → My Profile → Save → then view predictions
+        </div>
+        <div class="g4" style="margin-bottom:16px">
+          <div class="sc so" data-tip="Safe annual health budget based on income">
+            <div class="sl">Safe Budget/Year</div>
+            <div class="sv" id="dash-budget">₹0</div>
+            <div class="ss">Annual estimate</div>
+          </div>
+          <div class="sc sg" data-tip="Total predicted cost over 5 years">
+            <div class="sl">5-Year Total</div>
+            <div class="sv" id="dash-total">₹0</div>
+            <div class="ss">5-year prediction</div>
+          </div>
+          <div class="sc st" data-tip="Emergency fund from savings">
+            <div class="sl">Emergency Fund</div>
+            <div class="sv" id="dash-emr">₹0</div>
+            <div class="ss">Reserve amount</div>
+          </div>
+          <div class="sc sd" data-tip="Financial risk level">
+            <div class="sl">Debt Risk</div>
+            <div class="sv" id="dash-risk">—</div>
+            <div class="ss">Risk level</div>
+          </div>
+        </div>
+        <div class="g2">
+          <div class="card">
+            <div class="card-t">💰 Income Analysis</div>
+            <div id="dash-income">
+              <div class="lph"><span>📊</span>Save your profile to see analysis</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-t">🎯 Quick Recommendations</div>
+            <div id="dash-recs">
+              <div class="lph"><span>💡</span>Save your profile to see recommendations</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 2 — MY PROFILE
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-profile">
+        <div class="ph">
+          <h2>👤 My Profile</h2>
+          <p>Fill accurately — better data = sharper AI predictions</p>
+        </div>
+
+        <!-- Personal Info -->
+        <div class="card">
+          <div class="card-t">🧬 Personal Information</div>
+          <div class="pg">
+            <div class="ig"><label>Age</label>
+              <input type="number" id="p-age" placeholder="e.g. 35" min="18" max="90">
+            </div>
+            <div class="ig"><label>Gender</label>
+              <select id="p-gender">
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+            <div class="ig"><label>Height (cm)</label>
+              <input type="number" id="p-height" placeholder="e.g. 168">
+            </div>
+            <div class="ig"><label>Weight (kg)</label>
+              <input type="number" id="p-weight" placeholder="e.g. 72">
+            </div>
+            <div class="ig"><label>City Type</label>
+              <select id="p-city">
+                <option value="tier1">Tier 1 – Delhi, Mumbai, Bangalore</option>
+                <option value="tier2" selected>Tier 2 – Jaipur, Indore, Nagpur</option>
+                <option value="tier3">Tier 3 – Small Cities / Towns</option>
+              </select>
+            </div>
+            <div class="ig"><label>State</label>
+              <select id="p-state">
+                <option value="AP">Andhra Pradesh</option>
+                <option value="TG">Telangana</option>
+                <option value="UP">Uttar Pradesh</option>
+                <option value="MH">Maharashtra</option>
+                <option value="RJ">Rajasthan</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="KA">Karnataka</option>
+                <option value="GJ">Gujarat</option>
+                <option value="DL">Delhi</option>
+                <option value="WB">West Bengal</option>
+                <option value="OTHER">Other</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Financial Info -->
+        <div class="card">
+          <div class="card-t">💳 Financial Information</div>
+          <div class="pg">
+            <div class="ig"><label>Annual Income (₹)</label>
+              <input type="number" id="p-income" placeholder="e.g. 600000">
+            </div>
+            <div class="ig"><label>Monthly Expenses (₹)</label>
+              <input type="number" id="p-exp" placeholder="e.g. 25000">
+            </div>
+            <div class="ig"><label>Total Savings (₹)</label>
+              <input type="number" id="p-savings" placeholder="e.g. 200000">
+            </div>
+            <div class="ig"><label>Health Insurance</label>
+              <select id="p-ins">
+                <option value="none">None</option>
+                <option value="basic">Basic (up to ₹2L)</option>
+                <option value="mid">Mid (₹2–5L)</option>
+                <option value="premium">Premium (₹5L+)</option>
+                <option value="govt">Govt (ESIC/CGHS)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Health Info -->
+        <div class="card">
+          <div class="card-t">🏥 Health Information</div>
+          <div class="pg">
+            <div class="ig"><label>Health Condition</label>
+              <select id="p-cond">
+                <option value="healthy">Healthy</option>
+                <option value="diabetes">Diabetes</option>
+                <option value="hypertension">Hypertension</option>
+                <option value="heart">Heart Disease</option>
+                <option value="respiratory">Respiratory (Asthma)</option>
+                <option value="kidney">Kidney Disease</option>
+                <option value="thyroid">Thyroid</option>
+                <option value="joint">Joint Pain</option>
+              </select>
+            </div>
+            <div class="ig"><label>Smoking</label>
+              <select id="p-smoke">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+                <option value="ex">Ex-smoker</option>
+              </select>
+            </div>
+            <div class="ig"><label>Family Members</label>
+              <input type="number" id="p-fam" placeholder="e.g. 4" min="1" max="10" value="4">
+            </div>
+            <div class="ig"><label>Elderly Parents</label>
+              <select id="p-par">
+                <option value="0">None</option>
+                <option value="1">1 Parent</option>
+                <option value="2">Both Parents</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-save" onclick="saveProfile()">💾 Save Profile</button>
+          <div id="prof-saved" style="display:none;color:var(--success);margin-top:10px;font-size:13px;font-weight:700">
+            ✅ Profile saved successfully!
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 3 — 5-YEAR PREDICTIONS
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-predictions">
+        <div class="ph">
+          <h2>📈 5-Year Cost Forecast</h2>
+          <p>AI predictions with 10% annual medical inflation factored in</p>
+        </div>
+        <div id="pred-alert"></div>
+        <div class="g4" style="margin-bottom:16px">
+          <div class="sc so"><div class="sl">Current Year</div><div class="sv" id="pred-y0">₹0</div><div class="ss">Year 0</div></div>
+          <div class="sc st"><div class="sl">5-Year Total</div><div class="sv" id="pred-tot">₹0</div><div class="ss">Cumulative</div></div>
+          <div class="sc sd"><div class="sl">Avg / Year</div><div class="sv" id="pred-avg">₹0</div><div class="ss">Annual avg</div></div>
+          <div class="sc sg"><div class="sl">Safe Budget</div><div class="sv" id="pred-bud">₹0</div><div class="ss">Recommended</div></div>
+        </div>
+        <div class="card">
+          <div class="card-t">📊 Year-wise Forecast</div>
+          <div id="pred-bars"></div>
+          <div class="chart-area">
+            <div class="chart-bars" id="pred-chart"></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-t">🛡️ Insurance Analysis</div>
+          <div id="pred-ins"></div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 4 — TREATMENT RECOMMENDATIONS
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-treatments">
+        <div class="ph">
+          <h2>💊 Treatment Recommendations</h2>
+          <p>Budget-conscious care options — no medical debt</p>
+        </div>
+        <div style="margin-bottom:16px">
+          <div class="ig"><label>Select Condition</label>
+            <select id="treat-cond" onchange="loadTreatments()"
+              style="padding:10px 13px;background:var(--card);border:1px solid var(--border2);border-radius:10px;
+                     color:var(--text);font-size:13.5px;font-family:var(--font);width:100%;max-width:340px;
+                     outline:none;transition:border-color 0.2s">
+              <option value="diabetes">Diabetes</option>
+              <option value="hypertension">Hypertension</option>
+              <option value="heart">Heart Disease</option>
+              <option value="respiratory">Respiratory</option>
+              <option value="kidney">Kidney Disease</option>
+              <option value="thyroid">Thyroid</option>
+              <option value="joint">Joint Pain</option>
+            </select>
+          </div>
+        </div>
+        <div id="treat-list"></div>
+        <div class="card">
+          <div class="card-t">💊 Jan Aushadhi Savings</div>
+          <div id="ja-content"></div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 5 — DIET PLAN
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-diet">
+        <div class="ph">
+          <h2>🥗 Healthy Preventive Diet</h2>
+          <p>Condition-specific diet — food as medicine, SDG 3 aligned</p>
+        </div>
+        <div class="alert a-s">🌿 A balanced diet can reduce healthcare costs by 30–50% over 5 years.</div>
+        <div id="diet-content"></div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 6 — EMERGENCY PLAN
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-emergency">
+        <div class="ph">
+          <h2>🚨 Emergency Plan</h2>
+          <p>Know your costs before emergencies happen — financial preparedness saves lives</p>
+        </div>
+        <div id="emrg-alert"></div>
+        <div class="card">
+          <div class="card-t">🏥 Emergency Scenarios</div>
+          <div id="emrg-scenarios"></div>
+        </div>
+        <div class="card">
+          <div class="card-t">💡 Preparedness Steps</div>
+          <div id="emrg-steps"></div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 7 — GOVERNMENT SCHEMES
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-schemes">
+        <div class="ph">
+          <h2>🇮🇳 Government Schemes</h2>
+          <p>Free & subsidized healthcare — SDG 10: reduced inequalities</p>
+        </div>
+        <div id="schemes-list"></div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 8 — SDG IMPACT DASHBOARD
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-sdg">
+        <div class="ph">
+          <h2>🌍 SDG Impact Dashboard</h2>
+          <p>UN Goals 1 · 3 · 10 — your health system alignment score</p>
+        </div>
+        <div id="sdg-content"></div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════════
+           PANEL 9 — PRIVACY & SECURITY
+           ══════════════════════════════════════════════════════ -->
+      <div class="panel" id="panel-privacy">
+        <div class="ph">
+          <h2>🔐 Privacy & Security</h2>
+          <p>GDPR-aligned · IT Act 2000 · Complete data control in your hands</p>
+        </div>
+
+        <div class="g2">
+          <!-- Account Security -->
+          <div class="card">
+            <div class="card-t">🔑 Account Security</div>
+            <div class="act-item"><div class="act-num">✓</div><div><div class="act-t">JWT Authentication</div><div class="act-d">Token-based sessions. Auto-expire on logout.</div></div></div>
+            <div class="act-item"><div class="act-num">✓</div><div><div class="act-t">Password Encryption</div><div class="act-d">bcrypt hashing — your original password is never stored.</div></div></div>
+            <div class="act-item"><div class="act-num">✓</div><div><div class="act-t">Data Isolation</div><div class="act-d">Each user's health data is 100% private and separate.</div></div></div>
+            <div class="act-item"><div class="act-num">✓</div><div><div class="act-t">HIPAA Compliant</div><div class="act-d">Healthcare privacy standards strictly followed.</div></div></div>
+            <div class="act-item"><div class="act-num">✓</div><div><div class="act-t">Local Storage Only</div><div class="act-d">Your data never leaves your device. No server. No cloud.</div></div></div>
+          </div>
+
+          <!-- Activity Log -->
+          <div class="card">
+            <div class="card-t" style="display:flex;justify-content:space-between;align-items:center">
+              <span>📋 Activity Log</span>
+              <button onclick="clearLogs()"
+                style="padding:5px 12px;background:rgba(255,79,91,0.1);border:1px solid rgba(255,79,91,0.28);
+                       border-radius:7px;color:var(--danger);font-size:11px;font-weight:700;cursor:pointer;
+                       font-family:var(--font);transition:all 0.2s"
+                onmouseover="this.style.background='rgba(255,79,91,0.2)'"
+                onmouseout="this.style.background='rgba(255,79,91,0.1)'">
+                🗑 Clear Logs
+              </button>
+            </div>
+            <div id="audit-log"></div>
+          </div>
+        </div>
+
+        <!-- Change Password -->
+        <div class="card">
+          <div class="card-t">🔒 Change Password</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;align-items:end">
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">Current Password</label>
+              <input type="password" id="cp-curr" placeholder="Enter current password"
+                style="width:100%;padding:10px 14px;background:var(--navy2);border:1px solid var(--border2);
+                       border-radius:9px;color:var(--text);font-size:13px;font-family:var(--font);outline:none;transition:border-color 0.2s"
+                onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border2)'">
+            </div>
+            <div>
+              <label style="display:block;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px">New Password</label>
+              <input type="password" id="cp-new" placeholder="8+ chars, 1 upper, 1 number"
+                style="width:100%;padding:10px 14px;background:var(--navy2);border:1px solid var(--border2);
+                       border-radius:9px;color:var(--text);font-size:13px;font-family:var(--font);outline:none;transition:border-color 0.2s"
+                onfocus="this.style.borderColor='var(--teal)'" onblur="this.style.borderColor='var(--border2)'">
+            </div>
+            <div>
+              <button class="btn-save" onclick="changePassword()" style="width:100%;margin-top:0">🔐 Update Password</button>
+            </div>
+          </div>
+          <div id="cp-err" style="display:none;color:var(--danger);font-size:12.5px;font-weight:600;margin-top:10px"></div>
+          <div id="cp-suc" style="display:none;color:var(--success);font-size:12.5px;font-weight:600;margin-top:10px"></div>
+        </div>
+
+        <!-- Data Rights -->
+        <div class="card">
+          <div class="card-t">⚠️ Your Data Rights (GDPR & IT Act 2000)</div>
+          <div class="alert a-i" style="margin-bottom:16px">
+            📌 All your data is stored <strong>only on this device</strong> in localStorage. You have full control — download, clear, or permanently delete at any time.
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <button onclick="downloadMyData()"
+              style="padding:11px 22px;background:linear-gradient(135deg,rgba(0,200,180,0.12),rgba(0,200,180,0.06));
+                     border:1px solid rgba(0,200,180,0.32);border-radius:10px;color:var(--teal);
+                     font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all 0.2s"
+              onmouseover="this.style.background='rgba(0,200,180,0.2)'"
+              onmouseout="this.style.background='linear-gradient(135deg,rgba(0,200,180,0.12),rgba(0,200,180,0.06))'">
+              📥 Download My Data
+            </button>
+            <button onclick="clearProfileOnly()"
+              style="padding:11px 22px;background:linear-gradient(135deg,rgba(255,186,46,0.12),rgba(255,186,46,0.06));
+                     border:1px solid rgba(255,186,46,0.32);border-radius:10px;color:var(--warning);
+                     font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all 0.2s"
+              onmouseover="this.style.background='rgba(255,186,46,0.2)'"
+              onmouseout="this.style.background='linear-gradient(135deg,rgba(255,186,46,0.12),rgba(255,186,46,0.06))'">
+              🧹 Clear Health Profile
+            </button>
+            <button onclick="clearData()"
+              style="padding:11px 22px;background:linear-gradient(135deg,rgba(255,79,91,0.15),rgba(200,30,40,0.1));
+                     border:1px solid rgba(255,79,91,0.35);border-radius:10px;color:var(--danger);
+                     font-size:13px;font-weight:700;cursor:pointer;font-family:var(--font);transition:all 0.2s"
+              onmouseover="this.style.background='rgba(255,79,91,0.25)'"
+              onmouseout="this.style.background='linear-gradient(135deg,rgba(255,79,91,0.15),rgba(200,30,40,0.1))'">
+              🗑️ Delete Entire Account
+            </button>
+          </div>
+          <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+            <div style="background:var(--navy2);border-radius:10px;padding:12px;font-size:12px">
+              <div style="font-weight:700;margin-bottom:4px;color:var(--teal)">📥 Download My Data</div>
+              <div style="color:var(--text2)">Exports your profile, predictions & audit logs as a JSON file to your device.</div>
+            </div>
+            <div style="background:var(--navy2);border-radius:10px;padding:12px;font-size:12px">
+              <div style="font-weight:700;margin-bottom:4px;color:var(--warning)">🧹 Clear Health Profile</div>
+              <div style="color:var(--text2)">Removes your medical & financial profile only. Your account login stays intact.</div>
+            </div>
+            <div style="background:var(--navy2);border-radius:10px;padding:12px;font-size:12px">
+              <div style="font-weight:700;margin-bottom:4px;color:var(--danger)">🗑️ Delete Entire Account</div>
+              <div style="color:var(--text2)">Permanently deletes your account, all health data, and logs. Cannot be undone.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /main -->
+  </div><!-- /app-body -->
+
+  <!-- APP FOOTER -->
+  <div class="app-footer">
+    <strong style="color:var(--teal)">ArogyaAI</strong> · <em>"Predict it. Prevent it. Protect it."</em>
+    &nbsp;|&nbsp; ✉️ <a href="mailto:shivanatheega@gmail.com">shivanatheega@gmail.com</a>
+    &nbsp;|&nbsp; © 2025 · SDG 1 · 3 · 10
+  </div>
+
+</div><!-- /app -->

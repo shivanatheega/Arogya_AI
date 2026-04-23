@@ -1,0 +1,183 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     MODULE 06 — LANDING PAGE HTML
+     Contains: nav bar, hero section, stats bar, features grid,
+               footer. This is the <div id="landing"> block.
+     ═══════════════════════════════════════════════════════════════ -->
+
+<div id="landing" class="screen active" style="display:flex">
+
+  <!-- ── NAV ─────────────────────────────────────────────────── -->
+  <nav class="l-nav">
+    <div class="l-brand" onclick="void(0)">
+      <div class="l-brand-icon">
+        <!-- Medical Logo: Cross + ECG heartbeat -->
+        <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="navLg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%"   stop-color="#00C8B4"/>
+              <stop offset="100%" stop-color="#3B7BF5"/>
+            </linearGradient>
+            <filter id="navGlow">
+              <feGaussianBlur stdDeviation="2.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="rgba(0,200,180,0.07)" stroke="url(#navLg)" stroke-width="2"/>
+          <rect x="40" y="20" width="20" height="60" rx="6" fill="url(#navLg)" opacity="0.92" class="logo-cross"/>
+          <rect x="20" y="40" width="60" height="20" rx="6" fill="url(#navLg)" opacity="0.92" class="logo-cross"/>
+          <path d="M12 50 L28 50 L34 36 L43 64 L50 44 L57 56 L62 50 L88 50"
+                stroke="white" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"
+                class="logo-ecg" filter="url(#navGlow)"/>
+        </svg>
+      </div>
+      <div class="l-brand-text">
+        <div class="l-brand-name">ArogyaAI</div>
+        <div class="l-brand-tagline">Health Cost Intelligence</div>
+      </div>
+    </div>
+
+    <div class="l-links">
+      <a class="l-link" onclick="scrollTo({top:document.getElementById('features').offsetTop-80,behavior:'smooth'})">Features</a>
+      <a class="l-link" onclick="scrollTo({top:document.getElementById('stats-sec').offsetTop-80,behavior:'smooth'})">Impact</a>
+      <a class="l-link" onclick="showScreen('auth','login')">Login</a>
+      <button class="l-cta" onclick="showScreen('auth','register')">Get Started →</button>
+    </div>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────────────────── -->
+  <section class="l-hero">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      India's Predictive Health Cost Platform
+    </div>
+
+    <!-- Hero Medical Logo (large, animated) -->
+    <div class="hero-logo">
+      <svg width="96" height="96" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="heroLg" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+            <stop offset="0%"   stop-color="#00C8B4"/>
+            <stop offset="50%"  stop-color="#6FABFF"/>
+            <stop offset="100%" stop-color="#3B7BF5"/>
+          </linearGradient>
+          <radialGradient id="heroBg" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stop-color="rgba(0,200,180,0.18)"/>
+            <stop offset="100%" stop-color="rgba(0,200,180,0.01)"/>
+          </radialGradient>
+          <filter id="heroGlow">
+            <feGaussianBlur stdDeviation="3" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="url(#heroBg)"/>
+        <circle cx="50" cy="50" r="46" stroke="url(#heroLg)" stroke-width="2.2" fill="none" stroke-dasharray="8 3" opacity="0.6"/>
+        <circle cx="50" cy="50" r="36" stroke="rgba(0,200,180,0.2)" stroke-width="1" fill="none"/>
+        <rect x="41" y="17" width="18" height="66" rx="7" fill="url(#heroLg)" opacity="0.93" class="logo-cross"/>
+        <rect x="17" y="41" width="66" height="18" rx="7" fill="url(#heroLg)" opacity="0.93" class="logo-cross"/>
+        <circle cx="50" cy="50" r="6" fill="white" opacity="0.95"/>
+        <path d="M8 50 L22 50 L29 34 L39 66 L48 40 L55 60 L61 50 L72 50 L80 50"
+              stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"
+              class="logo-ecg" filter="url(#heroGlow)"/>
+        <circle cx="50" cy="12" r="3"   fill="#FFCC44"/>
+        <circle cx="88" cy="50" r="2.5" fill="#00C8B4"/>
+        <circle cx="50" cy="88" r="2.5" fill="#3B7BF5"/>
+        <circle cx="12" cy="50" r="3"   fill="#FF7A30"/>
+      </svg>
+    </div>
+
+    <h1>Predict Your Health.<br><em>Protect Your Wealth.</em></h1>
+    <p>AI-powered healthcare cost forecasting for India's families — know your costs before they arrive, plan smarter, stay debt-free.</p>
+
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showScreen('auth','register')">🚀 Start Free — No Card Needed</button>
+      <button class="btn-outline" onclick="scrollTo({top:document.getElementById('features').offsetTop-80,behavior:'smooth'})">Explore Features ↓</button>
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ──────────────────────────────────────────── -->
+  <div class="l-stats" id="stats-sec">
+    <div class="l-stat"><div class="stat-n">5-Year</div><div class="stat-l">Cost Forecast</div></div>
+    <div class="l-stat"><div class="stat-n">₹0</div><div class="stat-l">Cost to Use</div></div>
+    <div class="l-stat"><div class="stat-n">10+</div><div class="stat-l">Govt Schemes</div></div>
+    <div class="l-stat"><div class="stat-n">SDG</div><div class="stat-l">1 · 3 · 10 Aligned</div></div>
+  </div>
+
+  <!-- ── FEATURES ───────────────────────────────────────────── -->
+  <section class="l-feat" id="features">
+    <div class="feat-header">
+      <h2>Precision Tools. <span>Real Impact.</span></h2>
+      <p>Six intelligent modules designed to keep your family financially protected from healthcare costs.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card fc-t">
+        <div class="fc-icon">📈</div>
+        <div class="fc-title">5-Year Forecast</div>
+        <div class="fc-desc">AI predicts your healthcare spend for the next 5 years with 10% medical inflation built in.</div>
+      </div>
+      <div class="feat-card fc-g">
+        <div class="fc-icon">💊</div>
+        <div class="fc-title">Treatment Advisor</div>
+        <div class="fc-desc">Compare hospital vs Jan Aushadhi vs generic options — same health, significantly lower cost.</div>
+      </div>
+      <div class="feat-card fc-b">
+        <div class="fc-icon">🇮🇳</div>
+        <div class="fc-title">Govt Schemes</div>
+        <div class="fc-desc">Check eligibility for Ayushman Bharat, ESIC, PM-JAY & 10+ free schemes instantly.</div>
+      </div>
+      <div class="feat-card fc-o">
+        <div class="fc-icon">🚨</div>
+        <div class="fc-title">Emergency Planner</div>
+        <div class="fc-desc">Pre-calculate surgery, ICU & accident costs. Know the number before the crisis hits.</div>
+      </div>
+      <div class="feat-card fc-g">
+        <div class="fc-icon">🥗</div>
+        <div class="fc-title">Diet as Medicine</div>
+        <div class="fc-desc">Condition-specific diet plans that can cut healthcare costs by 30–50% over time.</div>
+      </div>
+      <div class="feat-card fc-p">
+        <div class="fc-icon">🌍</div>
+        <div class="fc-title">SDG Impact Score</div>
+        <div class="fc-desc">See how your health choices align with UN Goals 1, 3 & 10 for a healthier India.</div>
+      </div>
+      <div class="feat-card fc-y" style="grid-column:span 2">
+        <div class="fc-icon">🔐</div>
+        <div class="fc-title">100% Private & Secure</div>
+        <div class="fc-desc">GDPR-aligned · IT Act 2000 compliant · Your data never leaves your device. No cloud. No server.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ──────────────────────────────────────────────── -->
+  <footer class="l-footer">
+    <div class="footer-inner">
+      <div class="footer-brand-col">
+        <div class="footer-logo-row">
+          <svg width="22" height="22" viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#00C8B4" stroke-width="2"/>
+            <rect x="41" y="20" width="18" height="60" rx="6" fill="#00C8B4" opacity="0.9"/>
+            <rect x="20" y="41" width="60" height="18" rx="6" fill="#00C8B4" opacity="0.9"/>
+            <path d="M10 50 L24 50 L31 36 L40 64 L49 42 L56 58 L62 50 L78 50"
+                  stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <div class="footer-brand-name">ArogyaAI</div>
+        </div>
+        <div class="footer-india-stripe"><span></span><span></span><span></span></div>
+        <div class="footer-slogan"><b>"Predict it. Prevent it. Protect it."</b></div>
+        <div class="footer-contact">
+          <span>✉️ Contact:</span>
+          <a href="mailto:shivanatheega@gmail.com">shivanatheega@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-links-col">
+        <div class="footer-nav">
+          <a class="footer-link" onclick="scrollTo({top:document.getElementById('features').offsetTop-80,behavior:'smooth'})">Features</a>
+          <a class="footer-link" onclick="scrollTo({top:document.getElementById('stats-sec').offsetTop-80,behavior:'smooth'})">Impact</a>
+          <a class="footer-link" onclick="showScreen('auth','login')">Login</a>
+          <a class="footer-link" onclick="showScreen('auth','register')">Register</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2025 ArogyaAI · Built for India's Middle Class · SDG 1 · 3 · 10 · All Rights Reserved</div>
+  </footer>
+
+</div><!-- /landing -->

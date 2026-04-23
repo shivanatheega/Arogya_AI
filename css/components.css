@@ -1,0 +1,174 @@
+/* ═══════════════════════════════════════════════════════════════
+   MODULE 05 — COMPONENT CSS
+   Contains: treatment cards, scheme cards, emergency cards,
+             diet cards, SDG section, audit log, chart bars,
+             prediction bars, responsive breakpoints
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Treatment Cards ─────────────────────────────────────────── */
+.treat-card {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 18px; margin-bottom: 10px;
+  cursor: default; transition: all 0.22s; position: relative;
+}
+.treat-card:hover {
+  border-color: rgba(0,200,180,0.35);
+  transform: translateX(4px);
+  box-shadow: 0 0 0 1px rgba(0,200,180,0.12), 0 7px 22px rgba(0,0,0,0.3);
+}
+.treat-card.rec { border-color: rgba(13,217,138,0.28) }
+.treat-card.rec:hover { border-color: rgba(13,217,138,0.5) }
+
+.t-name  { font-size: 14px; font-weight: 700; margin-bottom: 5px }
+.t-cost  { font-size: 21px; font-weight: 800; font-family: var(--mono); color: var(--teal) }
+.t-badge {
+  position: absolute; top: 12px; right: 12px;
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 9.5px; font-weight: 800; text-transform: uppercase;
+}
+/* Badge colour modifiers */
+.bl { background: rgba(13,217,138,0.1);  color: var(--success); border: 1px solid rgba(13,217,138,0.24) }
+.bm { background: rgba(255,186,46,0.1);  color: var(--warning); border: 1px solid rgba(255,186,46,0.24) }
+.bh { background: rgba(255,79,91,0.1);   color: var(--danger);  border: 1px solid rgba(255,79,91,0.24)  }
+.br { background: rgba(13,217,138,0.08); color: var(--success); border: 1px solid rgba(13,217,138,0.3)  }
+
+/* ── Government Scheme Cards ─────────────────────────────────── */
+.sch-card {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  padding: 18px; margin-bottom: 10px;
+  display: flex; gap: 14px; transition: all 0.22s;
+}
+.sch-card:hover {
+  border-color: rgba(59,123,245,0.38);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(59,123,245,0.12), 0 7px 22px rgba(0,0,0,0.3);
+}
+.sch-ico  { font-size: 28px; flex-shrink: 0 }
+.sch-name { font-size: 14px; font-weight: 700; margin-bottom: 3px }
+.sch-desc { font-size: 12px; color: var(--text2); margin-bottom: 4px }
+.sch-cov  { font-size: 12.5px; color: var(--success); font-weight: 700 }
+.sch-el   { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 700; margin-top: 6px }
+.el-y { background: rgba(13,217,138,0.1); color: var(--success); border: 1px solid rgba(13,217,138,0.28) }
+.el-c { background: rgba(255,186,46,0.1); color: var(--warning); border: 1px solid rgba(255,186,46,0.28) }
+
+/* ── Emergency Cards ─────────────────────────────────────────── */
+.emrg {
+  border-left: 3px solid var(--danger);
+  padding: 14px 18px; margin-bottom: 10px;
+  background: rgba(255,79,91,0.04);
+  border-radius: 0 10px 10px 0;
+  transition: all 0.22s;
+}
+.emrg:hover { background: rgba(255,79,91,0.08); transform: translateX(3px) }
+.e-title { font-size: 13.5px; font-weight: 800; color: var(--danger); margin-bottom: 4px }
+.e-cost  { font-size: 20px; font-weight: 800; font-family: var(--mono); margin-bottom: 3px }
+.e-tip   { font-size: 12px; color: var(--text2); line-height: 1.5 }
+
+/* ── Diet Cards ──────────────────────────────────────────────── */
+.diet-card {
+  background: linear-gradient(135deg, rgba(13,217,138,0.05), rgba(0,200,180,0.03));
+  border: 1px solid rgba(13,217,138,0.14);
+  border-radius: 12px; padding: 18px; margin-bottom: 10px; transition: all 0.22s;
+}
+.diet-card:hover {
+  border-color: rgba(13,217,138,0.38);
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgba(13,217,138,0.08), 0 7px 22px rgba(0,0,0,0.3);
+}
+.ftag {
+  display: inline-block; margin: 2px; padding: 3px 10px;
+  border-radius: 20px; font-size: 11px; font-weight: 700;
+  background: rgba(13,217,138,0.09);
+  border: 1px solid rgba(13,217,138,0.2);
+  color: var(--success); transition: all 0.2s;
+}
+.ftag:hover  { background: rgba(13,217,138,0.18); transform: scale(1.04) }
+.ftag.av {
+  background: rgba(255,79,91,0.08);
+  border-color: rgba(255,79,91,0.2);
+  color: var(--danger);
+}
+
+/* ── SDG Section ─────────────────────────────────────────────── */
+.sdg-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px }
+.sdg-item {
+  background: var(--card2);
+  border: 1px solid var(--border2);
+  border-radius: 12px; padding: 20px; text-align: center; transition: all 0.22s;
+}
+.sdg-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 1px var(--sc), 0 12px 36px rgba(0,0,0,0.42), 0 0 26px var(--sg);
+}
+.sdg-n  { font-size: 34px; font-weight: 800; font-family: var(--mono); margin-bottom: 3px }
+.sdg-t  { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--text2); margin-bottom: 8px }
+.sdg-s  { font-size: 26px; font-weight: 800; font-family: var(--mono) }
+.sdg-bar  { height: 4px; background: rgba(255,255,255,0.05); border-radius: 2px; margin-top: 10px; overflow: hidden }
+.sdg-fill { height: 100%; border-radius: 2px; transition: width 1.3s cubic-bezier(0.4,0,0.2,1) }
+
+/* ── Audit Log ───────────────────────────────────────────────── */
+.audit-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 11px; border-radius: 7px; font-size: 12px;
+  transition: background 0.18s; margin-bottom: 2px;
+}
+.audit-row:hover { background: rgba(255,255,255,0.025) }
+.audit-dot  { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); flex-shrink: 0 }
+.audit-act  { flex: 1; font-weight: 600 }
+.audit-time { color: var(--text2); font-family: var(--mono); font-size: 10.5px }
+
+/* ── Bar Chart (Year-wise) ───────────────────────────────────── */
+.chart-area {
+  background: rgba(255,255,255,0.015);
+  border-radius: 10px; padding: 18px; margin-top: 10px;
+  border: 1px solid var(--border2);
+}
+.chart-bars { display: flex; align-items: flex-end; gap: 9px; height: 145px }
+.cbar-wrap  { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end }
+.cbar {
+  width: 100%; border-radius: 6px 6px 0 0;
+  transition: height 1.2s cubic-bezier(0.4,0,0.2,1);
+  min-height: 4px; cursor: default;
+}
+.cbar:hover { filter: brightness(1.18) }
+.cbar-lbl { font-size: 9px; color: var(--text2); font-family: var(--mono); text-align: center }
+.cbar-amt { font-size: 9.5px; color: var(--text2); font-family: var(--mono); margin-bottom: 2px; white-space: nowrap }
+
+/* ── Prediction Horizontal Bars ──────────────────────────────── */
+.pred-row  { display: flex; align-items: center; gap: 11px; margin-bottom: 9px }
+.pred-lbl  { width: 58px; font-size: 10.5px; font-weight: 700; color: var(--text2); font-family: var(--mono) }
+.pred-wrap {
+  flex: 1; height: 32px;
+  background: rgba(255,255,255,0.035);
+  border-radius: 6px; overflow: hidden;
+  border: 1px solid var(--border2); transition: border-color 0.2s;
+}
+.pred-wrap:hover { border-color: rgba(0,200,180,0.28) }
+.pred-bar {
+  height: 100%; border-radius: 5px;
+  display: flex; align-items: center; padding-left: 11px;
+  font-size: 11px; font-weight: 700; font-family: var(--mono); color: #fff;
+  transition: width 1.1s cubic-bezier(0.4,0,0.2,1); width: 0%;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .g4, .g3 { grid-template-columns: 1fr 1fr }
+  .sidebar  { width: 190px }
+  .l-nav, .l-feat, .l-stats, .l-footer { padding-left: 24px; padding-right: 24px }
+  .l-stats  { margin: 0 24px 40px }
+  .feat-grid { grid-template-columns: 1fr 1fr }
+}
+@media (max-width: 620px) {
+  .g2, .g3, .g4 { grid-template-columns: 1fr }
+  .pg     { grid-template-columns: 1fr }
+  .sidebar { display: none }
+  .main   { padding: 14px }
+  .l-links { display: none }
+  .feat-grid { grid-template-columns: 1fr }
+  .sdg-grid  { grid-template-columns: 1fr }
+}

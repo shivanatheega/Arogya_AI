@@ -1,0 +1,82 @@
+/* ═══════════════════════════════════════════════════════════════
+   MODULE 01 — DESIGN SYSTEM
+   ArogyaAI Pro · Clinical Intelligence · Medical Precision
+   Contains: CSS custom properties (tokens), base reset, scrollbar
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── Google Fonts (add to <head>) ──────────────────────────────
+   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+   ─────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ── Backgrounds ──────────────────────────── */
+  --deep:  #020B1A;
+  --navy:  #040F24;
+  --navy2: #071832;
+  --navy3: #0C1F3E;
+
+  /* ── Cards ────────────────────────────────── */
+  --card:  #0B1D3A;
+  --card2: #0E2347;
+  --card3: #132A55;
+
+  /* ── Medical Brand ────────────────────────── */
+  --teal:  #00C8B4;
+  --teal2: #00E8D4;
+  --blue:  #3B7BF5;
+  --blue2: #6FABFF;
+
+  /* ── India Accent ─────────────────────────── */
+  --saffron:  #FF7A30;
+  --gold:     #FFCC44;
+  --saffron2: #FF9A5C;
+
+  /* ── Semantic ─────────────────────────────── */
+  --success: #0DD98A;
+  --warning: #FFBA2E;
+  --danger:  #FF4F5B;
+  --purple:  #A08AFF;
+
+  /* ── Text ─────────────────────────────────── */
+  --text:  #E4EEFB;
+  --text2: #5E7FA8;
+  --text3: #3A5675;
+
+  /* ── Borders ──────────────────────────────── */
+  --border:  rgba(0,200,180,0.09);
+  --border2: rgba(255,255,255,0.055);
+
+  /* ── Glows ────────────────────────────────── */
+  --glow-t: rgba(0,200,180,0.3);
+  --glow-b: rgba(59,123,245,0.3);
+  --glow-o: rgba(255,122,48,0.3);
+  --glow-g: rgba(13,217,138,0.3);
+
+  /* ── Typography ───────────────────────────── */
+  --font:    'Outfit', sans-serif;
+  --display: 'Plus Jakarta Sans', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+}
+
+/* ── Base Reset ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth }
+
+body {
+  font-family: var(--font);
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Custom Scrollbar ───────────────────────── */
+::-webkit-scrollbar { width: 5px }
+::-webkit-scrollbar-track { background: var(--navy2) }
+::-webkit-scrollbar-thumb { background: var(--card3); border-radius: 3px }
+::-webkit-scrollbar-thumb:hover { background: var(--teal) }
